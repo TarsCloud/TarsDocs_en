@@ -534,3 +534,5 @@ return array(
 4. Package you code and deploy
 
 - You can check the result by access `http://{machine_ip}/index/TestGreeting`
+
+For .tars see [Composer configuration and tarsc](../dev/tarsphp/Framework/tars2php.md). Protobuf still uses proto2php.php.

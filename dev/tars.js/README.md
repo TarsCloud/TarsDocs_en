@@ -109,3 +109,5 @@ tars-deploy HelloWorld
 5. On the Tars platform, select the service you just created-> Release Management-> Manually upload the release package, and then publish this version.
 
 6. You can access your services through the IP and port you configured in the first step.
+
+For prebuilt JS and TS generation see [tars2node compatibility](tars2node.md).

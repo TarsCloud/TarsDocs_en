@@ -258,3 +258,5 @@ Here is PHPTest/PHPServer/obj
 14. Upload the packaged code to the tars platform and publish it
 
 15. If you want to try out your own fd storage and deletion, please implement the FdStore interface under the component folder.
+
+For .tars see [Composer configuration and tarsc](../Framework/tars2php.md). Protobuf still uses proto2php.php.

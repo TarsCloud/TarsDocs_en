@@ -1,4 +1,7 @@
 # TarsJava
+
+> For TarsJava 2.0 Gradle builds, see [Sharing tarsc across Java, Kotlin and Rust (preview)](../dev/tarsc-jvm-rust.md).
+
 > * [Define interface file](#chapter-1)
 > * [Interface file compilation](#chapter-2)
 > * [Service interface implementation](#chapter-3)

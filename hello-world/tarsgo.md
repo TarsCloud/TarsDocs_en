@@ -188,6 +188,4 @@ func main() {
 
 In addition, you can directly call other tar services in the same way as mentioned in "client development".
 
-
-
-
+See the [Go compiler preview guide](../dev/tarsgo/tarsc.md) for tars2go flags, module paths, Make and CMake.

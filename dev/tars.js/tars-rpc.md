@@ -636,3 +636,5 @@ proxy._worker.setCheckTimeoutInfo ({
     reconnectInterval: 60000 // Interval between closing and reconnecting when abnormal node connection succeeds but retry fails
 })
 ```
+
+For prebuilt JS and TS generation see [tars2node compatibility](tars2node.md).
