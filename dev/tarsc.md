@@ -5,7 +5,9 @@
 > [Building TarsCpp with tarsc](tarscpp/tarsc.md)
 Projects with the updated installer and a pinned `tarsc.lock` download from CNB Maven by default. Run `sh scripts/install-tarsc.sh` or `.\scripts\install-tarsc.ps1` from the directory containing the lock.
 
-[Download tarsc v1.1.1](https://github.com/TarsCloud/protoc/releases/tag/v1.1.1) · [Installation guide](https://github.com/TarsCloud/protoc/blob/v1.1.1/docs/release.md)
+[Download tarsc v1.1.2](https://github.com/TarsCloud/protoc/releases/tag/v1.1.2) · [Installation guide](https://github.com/TarsCloud/protoc/blob/v1.1.2/docs/release.md)
+
+Starting with v1.1.2, the CLI selects English or Chinese from the system locale. Use `tarsc --lang=zh --help` for Chinese help or set `TARSC_LANG=en` in scripts that match English diagnostics.
 
 From a local checkout of the [compiler](https://github.com/TarsCloud/protoc), use Go 1.21+ to build tarsc. This example generates code from the same hello.tars for three languages.
 
