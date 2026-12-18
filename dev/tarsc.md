@@ -1,6 +1,6 @@
 # Tars IDL compiler
 
-> [TarsCpp with the unified compiler (preview)](tarscpp/tarsc.md)
+> [Building TarsCpp with tarsc](tarscpp/tarsc.md)
 Projects with the updated installer and a pinned `tarsc.lock` download from CNB Maven by default. Run `sh scripts/install-tarsc.sh` or `.\scripts\install-tarsc.ps1` from the directory containing the lock.
 
 [Download tarsc v1.1.1](https://github.com/TarsCloud/protoc/releases/tag/v1.1.1) · [Installation guide](https://github.com/TarsCloud/protoc/blob/v1.1.1/docs/release.md)
@@ -12,7 +12,7 @@ go build -o tarsc ./cmd/tarsc
 ./tarsc -o cpp:gen/cpp -o java:gen/java -o rust:gen/rust --manifest_out=gen/files.json hello.tars
 ```
 
-Review gen/files.json for output paths. See docs/distribution.md in the same compiler revision for prebuilt packages and compatibility limits. Keep the existing generator for production projects until your runtime passes migration checks.
+Review gen/files.json for output paths. See docs/distribution.md in the same compiler revision for prebuilt packages.
 
 [Sharing tarsc across Java, Kotlin and Rust (preview)](tarsc-jvm-rust.md)
 

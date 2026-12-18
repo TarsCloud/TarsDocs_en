@@ -13,7 +13,7 @@ unset TARSC_EXECUTABLE TARSC_BIN
 compiler=$(TARSC_OFFLINE=1 protoc/dist/tarsc resolve --lock protoc/dist/tarsc.lock --assets protoc/dist)
 export TARSC_EXECUTABLE="$compiler"
 out=$(mktemp -d)
-"$compiler" --compat=tars2cpp --with-tars --dir="$out" protoc/hello.tars
+"$compiler" --cpp_out="$out" protoc/hello.tars
 test -s "$out/hello.h"
 ```
 

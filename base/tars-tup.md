@@ -132,7 +132,7 @@ In the formal use, we have this scenario for your reference:
 
 1.Depending on the tars protocol, the structure objects used in the tup must be generated after the tars definition
 
-2.Code generation tools that depend on various languages, such as：tars2cpp/tars2java etc
+2. Use `tarsc` to generate code for each language, for example `--cpp_out` for C++ or `--java_out` for Java.
 
 3.Tars related interfaces (such as getTars... / setTars...) encapsulated in TarsUnipacket need to be used only when calling the tars service
 

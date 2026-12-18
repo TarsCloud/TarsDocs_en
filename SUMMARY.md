@@ -9,7 +9,7 @@
 - [Introduction](base/tars-intro.md)
 - [Base Concept](base/tars-concept.md)
 - [Tars Protocol](base/tars-protocol.md)
-- [Unified IDL compiler (preview)](dev/tarsc.md)
+- [Tars IDL compiler](dev/tarsc.md)
 - [Migration and rollback (preview)](dev/tarsc-migration.md)
 - [Sharing tarsc across Java, Kotlin and Rust (preview)](dev/tarsc-jvm-rust.md)
 - [C#, Swift, Objective-C and independent tools (preview)](dev/tarsc-other-tools.md)
@@ -55,7 +55,7 @@
 
 ## TarsCPP <a id="TarsCPP"></a>
 
-- [TarsCpp with the unified compiler (preview)](dev/tarscpp/tarsc.md)
+- [Building TarsCpp with tarsc](dev/tarscpp/tarsc.md)
 - [Guide for Use](dev/tarscpp/tars-guide.md)
 - [Development Specification](dev/tarscpp/tars-spec.md)
 - [Service Thread Description](dev/tarscpp/tars-server-thread.md)
@@ -66,7 +66,7 @@
 - [TLS Support](dev/tarscpp/tars-tls.md)
 - [Cookie Support](dev/tarscpp/tars-cookie.md)
 - [Performance](dev/tarscpp/tars-performance.md)
-- [2.0 Update](dev/tarscpp/tars-2.0-update.md)
+- [Build and install TarsCpp](dev/tarscpp/tars-2.0-update.md)
 - [Example](demo/tarscpp/README.md)
   - [Tars C++ QuickStart](demo/tarscpp/tars_cpp_quickstart.md)
   - [Tars C++ Http Demo](demo/tarscpp/tars_cpp_http_demo.md)

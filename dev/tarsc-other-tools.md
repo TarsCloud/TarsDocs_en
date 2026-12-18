@@ -36,29 +36,20 @@ Run `bash test/compat/p6/run.sh all` to compare encoded Msg bytes. Requires sibl
 
 Options include `--base-package=org.example`, `--extends-package=com.tars`, `--not-force-array`, `--check-default=true`, `--with-JavaBeanRule` and `--include`. Vectors default to arrays. In list mode vector<byte> still maps to byte[]. Native CLI example: `--android_opt=base-package=org.example,not-force-array=true`. Set the charset on the streams. Legacy comparison, cloning and hash helpers are outside the codec scope.
 
-## C++ compatibility tools
+## TarsCpp
 
-The sources from TarsCpp 7dc4f29 now live in [protoc/compat/cpp](https://github.com/TarsCloud/protoc/tree/main/compat/cpp/). TarsCpp ships a source archive. CMake checks its SHA-256 and extracts it into the build tree. Command names, flags, runtimes and install locations are preserved. Installing the Go tarsc binary alone does not install the C++ tools.
-
-To build separately, point CMake at an installed TarsCpp SDK. Match the SDK version for comments in generated files. Use `-DTARSC_REGENERATE_PARSER=OFF` for the bundled parser. For the plugin add `-DTARS_PROTOBUF=ON` and provide Protobuf and libprotoc.
+Follow the [TarsCpp build guide](tarscpp/tarsc.md) to install the pinned host compiler and set PATH. Run these commands in the directory containing `Hello.tars`.
 
 ```bash
-cmake -S compat/cpp -B build/compat -DCMAKE_PREFIX_PATH=/path/to/TarsCpp -DTARS_VERSION=3.0.24
-cmake --build build/compat --parallel 3
-cmake --install build/compat --prefix "$PWD/build/sdk"
-bash test/compat/p6/compare.sh /path/to/old/tools build/compat/bin
+tarsc --cpp_out=gen --manifest_out=gen/files.json Hello.tars
+tarsc --cpp_out=os=true:models Hello.tars
+tarsc --descriptor_set_out=hello.json --include_imports Hello.tars
 ```
 
-| Legacy command | Scope |
-| --- | --- |
-| `tars2c --dir=gen Sample.tars` | Go `tarsc --c_out=gen Sample.tars` emits Sample.c and Sample.h for Tars_c.h and Tars_c.c. Supports --header, --include and --check-default=false |
-| `tars2android --dir=gen Sample.tars` | Go tarsc emits Android Java structs, enums, constants and TUP codecs under prx.Demo. Keep an older SDK for Android RPC |
-| `tars2case --json Sample.tars` or `tars2case --web Sample.tars` | Retain the legacy generator. Default .case, JSON and Web generation checked |
-| `tarsmerge --out=merged.tars Box.tars` | P10 uses `tarsc merge --out=merged.tars Box.tars` with the same command alias |
-| `tars2cs` and `tars2oc` | Go tarsc generates per-type codecs for Tup.Tars and TarsObjectV2.h respectively. Both omit RPC |
-| `tools/tars2php` | The old C++ tool and pure PHP runtime were removed. Both Composer and standalone output use phptars `TARS_Struct`. Standalone files include the interface and proxy. Set the servant name in the client configuration |
-| `pb2tarscpp` | Protobuf plugin for existing .proto workflows |
-| `tars2cpp`, `tars2node` | Unified compiler aliases |
-| `tools/tars2python` | The C++ generator was removed. The Python wheel still provides `tars2py` and `tars2python` for tars.kernel. Keep an older SDK for tars.__rpc or --base-package |
+The first command writes `gen/Hello.h` and a file manifest. The second generates types only for applications that need codecs. The third exports a JSON descriptor set including imported definitions.
 
-[Sample IDL](https://github.com/TarsCloud/protoc/blob/main/test/compat/p6/Sample.tars) · [Replay script](https://github.com/TarsCloud/protoc/blob/main/test/compat/p6/run.sh)
+Use `tarsc case --json Hello.tars` or `tarsc case --web Hello.tars` for RPC test data and `tarsc merge --out=merged.tars Hello.tars` to merge imports. Run `tarsc --list-langs` for other targets, such as `--c_out` for C and `--node_out` for Node.js.
+
+For `.proto` files, configure TarsCpp with `-DTARS_PROTOBUF=ON` and invoke the `pb2tarscpp` plugin through Google `protoc`.
+
+[Protobuf build instructions](tarscpp/tars-protobuf.md)

@@ -1,14 +1,13 @@
 # Usage of Future/Promise in Tars framework
 
-It will generate the file.h automatically for the file.tars when using tars2cpp tool to generate the C++ file.
-There are four RPC methods for generating your custom interface in the .h file:
+Run `tarsc --cpp_out=. File.tars` to generate `File.h`. The proxy provides four ways to call an RPC.
 
 *   Synchronous(sync);
 *   Asynchronous(async);
 *   Future/Promise;
 *   Coroutine(coro);
 
-There is sync/async method in the document[samples for use](https://github.com/TarsCloud/TarsDocs_en/blob/master/hello-world/tarscpp.md#chapter-5). 
+For synchronous and asynchronous examples, see [Hello World](../../hello-world/tarscpp.md).
 It may be helpful to see this article for students who don't meet sync/async and then want to use Future/Promise under Tars.
 The content and examples in the article are based on the Future/Promise provided under the Tars framework, which is not exactly
 the same as the Future/Promise provided by boost, C++11, and other languages.
