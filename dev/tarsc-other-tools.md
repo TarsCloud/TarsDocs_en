@@ -12,9 +12,9 @@ idl=test/compat/p6/Sample.tars
 
 | Target | Output and local checks | Compatibility limits |
 | --- | --- | --- |
-| C# | Demo contains Sample.cs, TarsCodec.cs, EchoPrx.cs and EchoServant.cs. Mono 6.13.0 and Roslyn 3.7.0 passed codec and in-process sync and async calls. Sync supports out parameters. Async exposes the return value only | Native mode requires invocation functions. Network RPC is untested. `--compat=tars2cs --dir=gen` emits per-type Com/QQ/Demo/*.cs with original property names for Tup.Tars. Supports --base-package and accepts --with-servant without emitting RPC |
-| Swift | Demo/DemoTypes.swift uses Foundation and Codable. Apple Swift 6.2.4 passed a JSON round trip | No legacy C++ equivalent. Omitting models_only generates clients, servers and serialization with TarsKit. This workspace lacks a verified TarsKit version |
-| Objective-C | DemoSample.h and DemoSample.m use NSObject. Object creation and property access passed with Apple Clang 17, ARC and Foundation | Default proxies are placeholders. Use `--compat=tars2oc --dir=gen` for per-type DemoMsg.h and DemoMsg.m using TarsObjectV2.h. Supports --arc, --nonamespace and --with-namespace=ZZ |
+| C# | Demo contains Sample.cs, TarsCodec.cs, EchoPrx.cs and EchoServant.cs. Mono 6.13.0 and Roslyn 3.7.0 passed codec and in-process sync and async calls. Sync supports out parameters. Async exposes the return value only | Native mode requires invocation delegates and supplies no network RPC runtime. See the [C# guide](tarscsharp/README.md). `--compat=tars2cs --dir=gen` emits per-type Com/QQ/Demo/*.cs with original property names for Tup.Tars. Supports --base-package and accepts --with-servant without emitting RPC |
+| Swift | Demo/DemoTypes.swift uses Foundation and Codable. Apple Swift 6.2.4 passed a JSON round trip | No legacy C++ equivalent. Use [codec_only with TarsKit](tarsios/swift.md) for scalars and byte vectors. Default RPC output needs a separate runtime |
+| Objective-C | DemoSample.h and DemoSample.m use NSObject. Object creation and property access passed with Apple Clang 17, ARC and Foundation | Default proxies are placeholders. See [Objective-C integration](tarsios/objc.md). Use `--compat=tars2oc --dir=gen` for per-type DemoMsg.h and DemoMsg.m using TarsObjectV2.h. Supports --arc, --nonamespace and --with-namespace=ZZ |
 
 Apple models_only emits data models only. These four compatibility commands generate types and codecs only. Installed aliases can also be invoked directly.
 
@@ -31,6 +31,8 @@ From the protoc root run `bash test/compat/p6/run.sh cs` or `bash test/compat/p6
 Run `bash test/compat/p6/run.sh all` to compare encoded Msg bytes. Requires sibling cpp and tup repositories and a C compiler. Set LEGACY_BIN to the directory containing tarsmerge and tars2case. Set ANDROID_TEST_CP to test Android codecs through the TarsJava adapter.
 
 ## Android codecs
+
+For a direct TCP client use `tarsc --android_out=client:gen Sample.tars` with [both Android runtime JARs](tarsandroid/install.md). The commands below cover codec-only generation.
 
 `tarsc --android_out=gen Sample.tars` and `tarsc --compat=tars2android --dir=gen Sample.tars` use the same generator. The installed tars2android alias also works. Interfaces produce no Agent, callback or server code. The default preserves module case and uses com.tars.tup.tars. Pass included files as inputs to generate their types. Start in an empty directory since existing Agents are left untouched.
 

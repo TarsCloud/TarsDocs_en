@@ -1,5 +1,7 @@
 # Tars IDL compiler
 
+[Mobile and C# generator modes](tarsc/README.md) · [Run the examples](tarsc/demo/README.md)
+
 > [Building TarsCpp with tarsc](tarscpp/tarsc.md)
 Projects with the updated installer and a pinned `tarsc.lock` download from CNB Maven by default. Run `sh scripts/install-tarsc.sh` or `.\scripts\install-tarsc.ps1` from the directory containing the lock.
 
