@@ -22,4 +22,4 @@ jobs:
           while read -r file; do
             test -s "$file" || { echo "Missing $file"; exit 1; }
           done < links.txt
-          grep -F v1.1.0 dev/tarsc.md
+          grep -F v1.1.1 dev/tarsc.md

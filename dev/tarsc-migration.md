@@ -1,6 +1,6 @@
 # Compiler migration and rollback (preview)
 
-Migrated SDK sources pin tarsc 1.1.0 in tarsc.lock. Preserve the old tools, lock, SDK, wheel and documentation links. In the matching compiler checkout, see docs/migration.md, CHANGELOG.md and docs/release-notes.md for command mappings, changes and test limits.
+Migrated SDK sources pin tarsc 1.1.1 in tarsc.lock. Preserve the old tools, lock, SDK, wheel and documentation links. In the matching compiler checkout, see docs/migration.md, CHANGELOG.md and docs/release-notes.md for command mappings, changes and test limits.
 
 ## Try one project
 

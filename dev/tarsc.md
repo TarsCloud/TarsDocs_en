@@ -3,7 +3,7 @@
 > [TarsCpp with the unified compiler (preview)](tarscpp/tarsc.md)
 Projects with the updated installer and a pinned `tarsc.lock` download from CNB Maven by default. Run `sh scripts/install-tarsc.sh` or `.\scripts\install-tarsc.ps1` from the directory containing the lock.
 
-[Download tarsc v1.1.0](https://github.com/TarsCloud/protoc/releases/tag/v1.1.0) · [Installation guide](https://github.com/TarsCloud/protoc/blob/v1.1.0/docs/release.md)
+[Download tarsc v1.1.1](https://github.com/TarsCloud/protoc/releases/tag/v1.1.1) · [Installation guide](https://github.com/TarsCloud/protoc/blob/v1.1.1/docs/release.md)
 
 From a local checkout of the [compiler](https://github.com/TarsCloud/protoc), use Go 1.21+ to build tarsc. This example generates code from the same hello.tars for three languages.
 
