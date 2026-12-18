@@ -400,3 +400,4 @@ After parsing the template configuration file, the config returned by Tars.serve
 
 At this point, the service starts two obj and implements two different protocols on two ports.
 
+For prebuilt JS and TS generation see [tars2node compatibility](../dev/tars.js/tars2node.md).

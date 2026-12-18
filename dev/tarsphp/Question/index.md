@@ -54,3 +54,5 @@ Problems like the following are caused by not installing the tars extension. Ple
 >PHP Fatal error:  Class 'TARS_Struct' not found in /usr/local/app/tars/tarsnode/data/PHPTest.PHPServer/bin/src/vendor/phptars/tars-report/src/ServerInfo.php on line 5
 
 >Fatal error: Uncaught Error: Class 'TUPAPI' not found in D:\www\tars-client\tests\vendor\phptars\tars-registry\src\client\TUPAPIWrapperRegistry.php:369
+
+For .tars see [Composer configuration and tarsc](../Framework/tars2php.md). Protobuf still uses proto2php.php.

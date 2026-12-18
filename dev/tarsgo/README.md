@@ -899,3 +899,5 @@ Server will add a filters ,which exact the span context from the reqeust pacakge
 
 Reqed more under TarsGo/tars/plugin/zipkintracing
 For client side and server side example code , read ZipkinTraceClient & ZipkinTraceServer under the examples.
+
+See the [Go compiler preview guide](tarsc.md) for tars2go flags, module paths, Make and CMake.

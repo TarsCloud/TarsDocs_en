@@ -30,3 +30,4 @@ A: Java support for tup has not been released before. But now you need to recomp
 
 Make sure you install phptars extensions. If you use server, please install swoole extensions also.
 
+For .tars see [Composer configuration and tarsc](../dev/tarsphp/Framework/tars2php.md). Protobuf still uses proto2php.php.

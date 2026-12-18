@@ -1,4 +1,7 @@
 # TarsCPP
+
+> [Building TarsCpp with tarsc](../dev/tarscpp/tarsc.md)
+
 > * [Create Server](#chapter-1)
 > * [Server Implement](#chapter-2)
 > * [Server Compiler](#chapter-3)
@@ -56,9 +59,7 @@ interface Hello
 
 ```
 
-use tars2cpp to create c++ source file: /usr/local/tars/cpp/tools/tars2cpp hello.tars
-
-It will create hello.h, It contains the code of client and server. 
+Run `tarsc --cpp_out=. Hello.tars` in the directory containing `Hello.tars`. Include the generated `Hello.h` in both the client and the server.
 
 ### Helloimp is the interface implementation class of servant
 
@@ -74,7 +75,7 @@ HelloImp.h
 #include "Hello.h"
 
 /**
- * HelloImp inherits the Hello Object defined in hello.h
+ * HelloImp inherits the Hello Object defined in Hello.h
  *
  */
 class HelloImp : public TestApp::Hello
@@ -248,7 +249,7 @@ interface Hello
 }; 
 ```
 
-Use `/usr/local/tars/cpp/tools/tars2cpp hello.tars` recreate hello.h
+After editing the interface, run `tarsc --cpp_out=. Hello.tars` again and rebuild both the client and the server.
 
 Modify HelloImp.h/HelloImp.cpp, Implement new interface code. 
 

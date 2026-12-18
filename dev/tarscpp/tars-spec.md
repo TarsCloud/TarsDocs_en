@@ -5,6 +5,8 @@
 
 # Intro
 
+Follow the [tarsc build guide](tarsc.md) to install the compiler and SDK. Set the environment variable `TARSC_EXECUTABLE` to the verified host tarsc before configuring the application. CMake uses it to generate interface headers.
+
 Before reading this article, you must read [basic concepts](../../base/tars-concept.md)
 
 There are two ways to manage C + + development services: makefile and cmake management
@@ -24,7 +26,7 @@ The tars framework also provides scripts \(/usr/local/tars/cpp/script/create\_ta
 CMakeLists.txt examples:
 
 ```
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.16)
 
 project(Demo-DemoServer)
 
@@ -55,7 +57,7 @@ add_subdirectory(src)
 
 server source code is in src directory,CMakeLists.txt as follow:
 ```
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.16)
 
 project(Test-HelloServer)
 
@@ -186,7 +188,6 @@ APP            := TestApp
 TARGET         := HelloServer
 CONFIG         := HelloServer.conf
 STRIP_FLAG     := N
-TARS2CPP_FLAG  :=
 
 INCLUDE        +=
 LIB            +=

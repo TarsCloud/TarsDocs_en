@@ -1,4 +1,7 @@
 # Contents
+
+> [Building TarsCpp with tarsc](../../dev/tarscpp/tarsc.md)
+
 > * [1.Environment construction](#main-chapter-1)
 > * [2.Service naming](#main-chapter-2)
 > * [3.Tars management system](#main-chapter-3)
@@ -10,7 +13,7 @@
 
 Before you start, please must read [concept](../../base/tars-concept.md) and [spec](../../dev/tarscpp/tars-spec.md)
 
-How to set up the Tars C++ environment, please refer to the article tars_install.md.
+Install the SDK and set PATH using the [tarsc guide](../../dev/tarscpp/tarsc.md).
 
 # 2. Service naming  <a id="main-chapter-2"></a>
 
@@ -118,13 +121,13 @@ interface Hello
 }; 
 ```
 
-Automatically generate C++ files using the tars2cpp tool：
+Generate the C++ header from the directory containing `Hello.tars`.
 
 ``` shell
-/usr/local/tars/cpp/tools/tars2cpp hello.tars
+tarsc --cpp_out=. Hello.tars
 ``` 
 
-Running this command will generate a hello.h file containing the client and server code.
+Running this command will generate a Hello.h file containing the client and server code.
 
 ### 5.1.3. HelloImp is the interface implementation class of Servant
 
@@ -141,7 +144,7 @@ HelloImp.h
 #include "Hello.h"
 
 /**
- * HelloImp inherits the Hello object defined in hello.h
+ * HelloImp inherits the Hello object defined in Hello.h
  *
  */
 class HelloImp : public TestApp::Hello
@@ -324,7 +327,7 @@ interface Hello
 }; 
 ```
 
-using /usr/local/tars/cpp/tools/tars2cpp hello.tars regenerate hello.h.
+After editing the interface, run `tarsc --cpp_out=. Hello.tars` again and rebuild both the client and the server.
 
 Modify HelloImp.h/HelloImp.cpp to implement the new interface code.
 

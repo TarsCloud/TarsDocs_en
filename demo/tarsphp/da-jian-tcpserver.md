@@ -195,3 +195,4 @@ home-api指的是interface文件对应的namespace名称和类名 home-class指�
 5. 完成代码开发后,在src目录下执行 composer run-script deploy 会自动进行代码打包
 6. 将打包好的代码,上传到tars平台,并进行发布
 
+For .tars see [Composer configuration and tarsc](../../dev/tarsphp/Framework/tars2php.md). Protobuf still uses proto2php.php.

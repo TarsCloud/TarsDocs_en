@@ -127,3 +127,4 @@ namespaceName为业务实际使用的namespaceName,必须与composer.json中的�
 9. 将打包好的代码,上传到tars平台,并进行发布
 10. 休息,休息一下
 
+For .tars see [Composer configuration and tarsc](../../dev/tarsphp/Framework/tars2php.md). Protobuf still uses proto2php.php.

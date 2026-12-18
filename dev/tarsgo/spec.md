@@ -80,3 +80,5 @@ cmake .. -DTARS_WEB_HOST=http://xxx.xxx.xxx.xxx:3000
 参考[基础概念](../../base/tars-concept.md)
 
 **注意, 你也可以并行用GoLand这类IDE工具来管理代码**
+
+See the [Go compiler preview guide](tarsc.md) for tars2go flags, module paths, Make and CMake.

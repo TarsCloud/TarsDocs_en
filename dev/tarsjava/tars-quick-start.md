@@ -1,5 +1,8 @@
 # Quick Start To Tars
 
+> For TarsJava 2.0 Gradle builds, see [Sharing tarsc across Java, Kotlin and Rust (preview)](../tarsc-jvm-rust.md).
+
+
 This guide gives you a quick introduction to Tars in Java through simple server and client examples.
 
 ## Tars deployment by Docker

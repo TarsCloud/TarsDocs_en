@@ -200,3 +200,5 @@ home-class refers to the namespace name and class name corresponding to the impl
 14. After completing the code development, execute `composer run-script deploy` in the src directory to automatically package the code
 
 15. Upload the packaged code to the tars platform and publish it
+
+For .tars see [Composer configuration and tarsc](../Framework/tars2php.md). Protobuf still uses proto2php.php.

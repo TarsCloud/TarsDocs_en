@@ -9,6 +9,18 @@
 - [Introduction](base/tars-intro.md)
 - [Base Concept](base/tars-concept.md)
 - [Tars Protocol](base/tars-protocol.md)
+- [Tars IDL compiler](dev/tarsc.md)
+  - [Mobile and C# generator modes](dev/tarsc/README.md)
+    - [Android](dev/tarsc/android.md)
+    - [C#](dev/tarsc/csharp.md)
+    - [Swift](dev/tarsc/swift.md)
+    - [Objective-C](dev/tarsc/objc.md)
+  - [Compiler and runtime versions](dev/tarsc/versions.md)
+  - [Run the examples](dev/tarsc/demo/README.md)
+- [Migration and rollback (preview)](dev/tarsc-migration.md)
+- [Sharing tarsc across Java, Kotlin and Rust (preview)](dev/tarsc-jvm-rust.md)
+- [C#, Swift, Objective-C and independent tools (preview)](dev/tarsc-other-tools.md)
+- [Python Hello (preview)](hello-world/tarspython.md)
 - [Tup Protocol](base/tars-tup.md)
 
 ## Deploy <a id="deploy"></a>
@@ -50,6 +62,7 @@
 
 ## TarsCPP <a id="TarsCPP"></a>
 
+- [Building TarsCpp with tarsc](dev/tarscpp/tarsc.md)
 - [Guide for Use](dev/tarscpp/tars-guide.md)
 - [Development Specification](dev/tarscpp/tars-spec.md)
 - [Service Thread Description](dev/tarscpp/tars-server-thread.md)
@@ -60,7 +73,7 @@
 - [TLS Support](dev/tarscpp/tars-tls.md)
 - [Cookie Support](dev/tarscpp/tars-cookie.md)
 - [Performance](dev/tarscpp/tars-performance.md)
-- [2.0 Update](dev/tarscpp/tars-2.0-update.md)
+- [Build and install TarsCpp](dev/tarscpp/tars-2.0-update.md)
 - [Example](demo/tarscpp/README.md)
   - [Tars C++ QuickStart](demo/tarscpp/tars_cpp_quickstart.md)
   - [Tars C++ Http Demo](demo/tarscpp/tars_cpp_http_demo.md)
@@ -78,6 +91,8 @@
   - [Tars Java Stress ](dev/tarsjava/stress-testing.md)
 
 ## TarsGo <a id="TarsGo"></a>
+
+- [Go compiler (preview)](dev/tarsgo/tarsc.md)
 
 - [Guide for Use](dev/tarsgo/README.md)
 - [pb2tarsgo](dev/tarsgo/pb2tarsgo.md)
@@ -137,6 +152,57 @@
 - [@tars/node-agent](dev/tars.js/tars-node-agent.md)
 - [@tars/winston-tars](dev/tars.js/tars-winston-tars.md)
 - [tars2node](dev/tars.js/tars2node.md)
+
+## TarsAndroid <a id="TarsAndroid"></a>
+
+- [Android client guide](dev/tarsandroid/README.md)
+- [Add the Android runtime to an existing project](dev/tarsandroid/install.md)
+- [Run Hello on the JVM and Android emulator](dev/tarsandroid/quickstart.md)
+- [Build an Android app from scratch](dev/tarsandroid/app.md)
+- [Generate Java models and proxies](dev/tarsandroid/generator.md)
+- [Check User field bytes offline](dev/tarsandroid/codec.md)
+- [Connections, futures and out parameters](dev/tarsandroid/client.md)
+- [Call a Java proxy from a Kotlin coroutine](dev/tarsandroid/kotlin.md)
+- [Manage connections and lifecycle](dev/tarsandroid/connection.md)
+- [Distinguish timeouts, failed calls and business errors](dev/tarsandroid/exception.md)
+- [Test against Go, Java and C++ servers](dev/tarsandroid/integration.md)
+- [Release checklist](dev/tarsandroid/best-practices.md)
+- [Migrate from Agent callbacks to futures](dev/tarsandroid/migration.md)
+- [Query and display multiple users](dev/tarsandroid/examples.md)
+- [Android troubleshooting](dev/tarsandroid/faq.md)
+
+## TarsIOS <a id="TarsIOS"></a>
+
+- [iOS developer guide](dev/tarsios/README.md)
+- [Set up Xcode and the runtimes](dev/tarsios/install.md)
+- [Run your first model locally](dev/tarsios/quickstart.md)
+- [Choose a generator mode by data format](dev/tarsios/generator.md)
+- [Map IDL fields to model properties](dev/tarsios/types.md)
+- [Use Swift Package Manager with TarsKit](dev/tarsios/swift.md)
+- [Check JSON compatibility with Codable](dev/tarsios/codable.md)
+- [Inspect TarsKit field bytes](dev/tarsios/codec.md)
+- [Separate Swift binary models by target](dev/tarsios/modules.md)
+- [Use Objective-C models with ARC](dev/tarsios/objc.md)
+- [Identify TUP data in a legacy Objective-C project](dev/tarsios/tup.md)
+- [Migrate an existing Apple project](dev/tarsios/migration.md)
+- [Display a local user in an iOS app](dev/tarsios/examples.md)
+- [iOS troubleshooting](dev/tarsios/faq.md)
+
+## TarsCSharp <a id="TarsCSharp"></a>
+
+- [C# serialization and protocol guide](dev/tarscsharp/README.md)
+- [Prepare the .NET environment](dev/tarscsharp/install.md)
+- [Run Hello locally with .NET 8](dev/tarscsharp/quickstart.md)
+- [Generated files and directory layout](dev/tarscsharp/generator.md)
+- [Types, properties and defaults](dev/tarscsharp/types.md)
+- [Encode and decode a structure](dev/tarscsharp/codec.md)
+- [Round-trip a legacy TUP packet with UniPacket](dev/tarscsharp/tup.md)
+- [Share proxies and models in a class library](dev/tarscsharp/projects.md)
+- [Compare the same User across languages](dev/tarscsharp/compatibility.md)
+- [Migrate from tars2cs](dev/tarscsharp/migration.md)
+- [Round-trip users with lists and dictionaries](dev/tarscsharp/examples.md)
+- [C# troubleshooting](dev/tarscsharp/faq.md)
+- [Appendix – custom transport requirements](dev/tarscsharp/transport.md)
 
 ## Other Important Features <a id="important"></a>
 

@@ -31,4 +31,6 @@ For http protocol service, after the initialization of the project, you can dire
 
 For the tars protocol service, you need to convert the tars protocol file first, implement the business logic, and then run `npm run upload` to publish to the Tars platform.  
 
-For projects not created by the scaffolding of this tool, you can run `nodetools upload` in the root directory to package and publish automatically, or you can edit the script in package.json to use this tool.  
+For projects not created by the scaffolding of this tool, you can run `nodetools upload` in the root directory to package and publish automatically, or you can edit the script in package.json to use this tool.
+
+For prebuilt JS and TS generation see [tars2node compatibility](tars2node.md).

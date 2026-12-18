@@ -45,6 +45,17 @@ For now it supports following languages:
 2. First deploy, please read documentation [Install.md](Install.md).
 3. Install by docker, detail information: [TarsDocker](https://github.com/TarsCloud/TarsDocker)。 -->
 
+## Mobile and C# development
+
+Check [runtime versions](dev/tarsc/versions.md) before choosing a generator mode. A generated proxy can require a separate network implementation.
+
+| Guide | Models and codecs | Network RPC client | RPC server |
+| --- | --- | --- | --- |
+| [Android](dev/tarsandroid/README.md) | Java models and field codecs usable from Kotlin | Direct Tars v1 TCP | None |
+| [iOS · Swift](dev/tarsios/README.md) | Codable models and TarsKit for scalars and byte vectors | None bundled | None |
+| [iOS · Objective-C](dev/tarsios/objc.md) | Foundation models and a separate legacy TUP runtime | Default proxies are placeholders | None |
+| [C#](dev/tarscsharp/README.md) | .NET models and field codecs with separate legacy TUP support | None bundled. Examples use local dispatch | None |
+
 ## Submodule
 
 Directory         |Features

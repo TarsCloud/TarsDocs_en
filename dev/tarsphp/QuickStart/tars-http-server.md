@@ -213,3 +213,5 @@ namespacePrefix is the namespace of the code, here is `HttpServer \ servant`, wh
 13. After completing the code development, execute composer run-script deploy in the src directory to automatically package the code
 14. Upload the packaged code to the tars platform and publish it
 15. take a rest
+
+For .tars see [Composer configuration and tarsc](../Framework/tars2php.md). Protobuf still uses proto2php.php.
