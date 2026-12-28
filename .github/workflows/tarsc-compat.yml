@@ -1,7 +1,7 @@
 name: tarsc compatibility
 on:
   push:
-    branches: [codex/tarsc-v1]
+    branches: [master, main, codex/tarsc-v1]
 
 permissions:
   contents: read
@@ -14,6 +14,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Get the pinned compiler lock and installer
+        uses: actions/checkout@v4
+        with:
+          repository: TarsCloud/TarsCpp
+          ref: 69352559df1473e16113d0629dabd332ffd609e1
+          path: .ci/compiler
+          sparse-checkout: scripts
+          persist-credentials: false
       - name: Verify compatibility
         shell: bash
         run: |
@@ -23,3 +31,9 @@ jobs:
             test -s "$file" || { echo "Missing $file"; exit 1; }
           done < links.txt
           grep -F v1.1.2 dev/tarsc.md
+      - name: Compile the Hello example
+        shell: bash
+        run: |
+          compiler=$(sh .ci/compiler/scripts/install-tarsc.sh --ensure)
+          "$compiler" --cpp_out="$RUNNER_TEMP/gen" dev/tarsc/Hello.tars
+          test -s "$RUNNER_TEMP/gen/Hello.h"
